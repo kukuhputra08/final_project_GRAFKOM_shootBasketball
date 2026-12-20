@@ -268,7 +268,7 @@ const input = new Input(renderer.domElement, {
       case 'KeyZ': state.speed -= 0.05; clampSpeed(); break;
       case 'KeyX': state.speed += 0.05; clampSpeed(); break;
       case 'KeyF': applySuggestion(); break;
-      case 'KeyI': audio.click(); ui.toast(ui.togglePhysics() ? 'Info Fisika ON' : 'Info Fisika OFF', '#80deea'); break;
+      case 'KeyI': togglePhysicsPanel(); break;
       case 'KeyC': {
         audio.click();
         const prev = rig.mode;
@@ -344,6 +344,11 @@ function toggleSound() {
   ui.setAudioButtons(audio.musicOn, !audio.muted);
   ui.toast(on ? 'Suara ON 🔊' : 'Suara OFF 🔇', '#ce93d8');
 }
+function togglePhysicsPanel() {
+  audio.click();
+  ui.toast(ui.togglePhysics() ? 'Info Fisika ON' : 'Info Fisika OFF', '#80deea');
+}
+document.getElementById('btn-physics').onclick = (e) => { e.currentTarget.blur(); togglePhysicsPanel(); };
 document.getElementById('btn-retry').onclick = () => { resetGame(); rig.lock(); };
 document.getElementById('btn-gallery').onclick = () => openViewer();
 document.getElementById('btn-gallery-hud').onclick = (e) => { e.currentTarget.blur(); openViewer(); };

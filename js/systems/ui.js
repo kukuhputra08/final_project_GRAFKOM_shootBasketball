@@ -45,7 +45,11 @@ export class UI {
   }
 
   togglePhysics() {
-    return !$('physics-panel').classList.toggle('hidden');
+    const show = !$('physics-panel').classList.toggle('hidden');
+    const btn = $('btn-physics');
+    btn.textContent = show ? '📐 Sembunyikan Fisika (I)' : '📐 Tampilkan Fisika (I)';
+    btn.classList.toggle('off', !show);
+    return show;
   }
 
   updateStatus({ score, made, attempts, timeLeft, mode, cam, light }) {

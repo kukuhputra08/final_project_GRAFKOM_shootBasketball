@@ -23,9 +23,12 @@
     </table>
   </div>
 
-  <!-- Info fisika ringkas (kiri atas), buka/tutup dengan tombol I -->
-  <div id="physics-panel" class="panel">
-    <h3>📐 Info Fisika <span class="small">(I)</span></h3>
+  <!-- Tombol buka/tutup Info Fisika (kiri atas) -->
+  <button id="btn-physics" class="off" title="Tampilkan / sembunyikan Info Fisika (I)">📐 Tampilkan Fisika (I)</button>
+
+  <!-- Info fisika ringkas (kiri atas, di bawah tombolnya). Tersembunyi saat awal main; buka/tutup dengan tombol I -->
+  <div id="physics-panel" class="panel hidden">
+    <h3>📐 Info Fisika</h3>
     <table>
       <tr><td>Jarak ke ring</td><td><span id="p-dist">-</span> m</td></tr>
       <tr><td>Waktu terbang</td><td><span id="p-time">-</span> s</td></tr>
@@ -104,7 +107,7 @@
             <li><b>L</b> : ganti lampu (Terang / Malam)</li>
             <li><b>M</b> : ganti mode (Latihan / Tantangan)</li>
             <li><b>R</b> : ulang posisi / ulang tantangan</li>
-            <li><b>I</b> : tampilkan / sembunyikan Info Fisika (kiri atas)</li>
+            <li><b>I</b> : tampilkan / sembunyikan Info Fisika (atau klik tombol 📐 di kiri atas)</li>
             <li><b>G</b> : Galeri Objek 3D (lihat tiap objek, putar kamera)</li>
             <li><b>N</b> : musik latar on / off</li>
             <li><b>V</b> : semua suara on / off (mute)</li>

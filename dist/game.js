@@ -633,7 +633,11 @@
       st.textContent = text;
     }
     togglePhysics() {
-      return !$("physics-panel").classList.toggle("hidden");
+      const show = !$("physics-panel").classList.toggle("hidden");
+      const btn = $("btn-physics");
+      btn.textContent = show ? "\u{1F4D0} Sembunyikan Fisika (I)" : "\u{1F4D0} Tampilkan Fisika (I)";
+      btn.classList.toggle("off", !show);
+      return show;
     }
     updateStatus({ score, made, attempts, timeLeft, mode, cam, light }) {
       $("s-score").textContent = score;
@@ -2338,8 +2342,7 @@
           applySuggestion();
           break;
         case "KeyI":
-          audio.click();
-          ui.toast(ui.togglePhysics() ? "Info Fisika ON" : "Info Fisika OFF", "#80deea");
+          togglePhysicsPanel();
           break;
         case "KeyC": {
           audio.click();
@@ -2429,6 +2432,14 @@
     ui.setAudioButtons(audio.musicOn, !audio.muted);
     ui.toast(on ? "Suara ON \u{1F50A}" : "Suara OFF \u{1F507}", "#ce93d8");
   }
+  function togglePhysicsPanel() {
+    audio.click();
+    ui.toast(ui.togglePhysics() ? "Info Fisika ON" : "Info Fisika OFF", "#80deea");
+  }
+  document.getElementById("btn-physics").onclick = (e) => {
+    e.currentTarget.blur();
+    togglePhysicsPanel();
+  };
   document.getElementById("btn-retry").onclick = () => {
     resetGame();
     rig.lock();

@@ -16,10 +16,14 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000;
 .big { font-size: 42px; font-weight: 800; line-height: 1; color: #ffeb3b; text-align: center; }
 
 #status-panel { top: 12px; right: 12px; min-width: 200px; }
-#physics-panel { top: 12px; left: 12px; width: 285px; }
+#btn-physics { position: fixed; top: 12px; left: 12px; z-index: 4; margin: 0; font-size: 13px;
+  padding: 7px 12px; background: #00838f; box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
+#btn-physics:hover { background: #00a3b2; }
+#btn-physics.off { background: #455a64; }
+body.viewing #btn-physics { display: none; }
+#physics-panel { top: 52px; left: 12px; width: 285px; }
 #physics-panel .formula { font-size: 11px; white-space: nowrap; }
 #physics-panel.hidden, body.viewing #physics-panel { display: none; }
-#physics-panel h3 .small { font-weight: 400; color: #eef2ff; }
 #p-status { margin-top: 6px; padding: 5px 8px; border-radius: 6px; font-weight: 700; font-size: 13px;
   text-align: center; background: rgba(255,255,255,0.1); }
 #p-status.low { background: rgba(255,167,38,0.25); color: #ffcc80; }
