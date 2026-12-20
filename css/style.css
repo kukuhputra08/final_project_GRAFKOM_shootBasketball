@@ -16,6 +16,15 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000;
 .big { font-size: 42px; font-weight: 800; line-height: 1; color: #ffeb3b; text-align: center; }
 
 #status-panel { top: 12px; right: 12px; min-width: 200px; }
+#physics-panel { top: 12px; left: 12px; width: 285px; }
+#physics-panel .formula { font-size: 11px; white-space: nowrap; }
+#physics-panel.hidden, body.viewing #physics-panel { display: none; }
+#physics-panel h3 .small { font-weight: 400; color: #eef2ff; }
+#p-status { margin-top: 6px; padding: 5px 8px; border-radius: 6px; font-weight: 700; font-size: 13px;
+  text-align: center; background: rgba(255,255,255,0.1); }
+#p-status.low { background: rgba(255,167,38,0.25); color: #ffcc80; }
+#p-status.ok { background: rgba(105,240,174,0.22); color: #69f0ae; }
+#p-status.high { background: rgba(239,83,80,0.25); color: #ff8a80; }
 #hint { bottom: 12px; left: 12px; right: 12px; text-align: center; }
 .formula { margin-top: 6px; font-family: Consolas, monospace; font-size: 12px; color: #b9f6ca;
   background: rgba(0,0,0,0.35); padding: 4px 6px; border-radius: 6px; }

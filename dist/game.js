@@ -102,6 +102,8 @@
     SPEED_MIN: 3,
     // m/s
     SPEED_MAX: 12,
+    SPEED_TOLERANCE: 0.05,
+    // selisih kecepatan yang masih dianggap "pas" di Info Fisika (m/s)
     CHARGE_RATE: 4,
     // kenaikan kecepatan per detik saat klik ditahan
     // --- Permainan ---
@@ -604,6 +606,34 @@
         target.style.display = "";
         target.style.left = `${(need - CONFIG.SPEED_MIN) / range * 100}%`;
       }
+    }
+    /**
+     * Panel Info Fisika ringkas: jarak, waktu terbang, kecepatan yang pas,
+     * dan status apakah kecepatan sekarang kurang / pas / terlalu kuat.
+     */
+    updatePhysics({ d, time, need, speed }) {
+      $("p-dist").textContent = d.toFixed(2);
+      $("p-time").textContent = time == null ? "-" : time.toFixed(2);
+      $("p-need").textContent = need == null ? "-" : need.toFixed(2);
+      const st = $("p-status");
+      let cls = "", text;
+      if (need == null) text = "Sudut terlalu landai, naikkan sudut (E)";
+      else if (need > CONFIG.SPEED_MAX) text = "Terlalu jauh, maju dulu (W)";
+      else if (Math.abs(speed - need) <= CONFIG.SPEED_TOLERANCE) {
+        cls = "ok";
+        text = "\u2713 Pas! Lempar sekarang";
+      } else if (speed < need) {
+        cls = "low";
+        text = `Kurang kuat, tambah ${(need - speed).toFixed(2)} m/s`;
+      } else {
+        cls = "high";
+        text = `Terlalu kuat, kurangi ${(speed - need).toFixed(2)} m/s`;
+      }
+      st.className = `learn-only ${cls}`;
+      st.textContent = text;
+    }
+    togglePhysics() {
+      return !$("physics-panel").classList.toggle("hidden");
     }
     updateStatus({ score, made, attempts, timeLeft, mode, cam, light }) {
       $("s-score").textContent = score;
@@ -2307,6 +2337,10 @@
         case "KeyF":
           applySuggestion();
           break;
+        case "KeyI":
+          audio.click();
+          ui.toast(ui.togglePhysics() ? "Info Fisika ON" : "Info Fisika OFF", "#80deea");
+          break;
         case "KeyC": {
           audio.click();
           const prev = rig.mode;
@@ -2530,6 +2564,12 @@
   var lastBoardKey = "";
   function updateHUD(params) {
     ui.updatePower(state.speed, params.need, state.angle);
+    ui.updatePhysics({
+      d: params.d,
+      need: params.need,
+      speed: state.speed,
+      time: flightTime(params.d, state.speed, state.angle)
+    });
     ui.updateStatus({
       score: state.score,
       made: state.made,

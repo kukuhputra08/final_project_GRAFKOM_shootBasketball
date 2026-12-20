@@ -268,6 +268,7 @@ const input = new Input(renderer.domElement, {
       case 'KeyZ': state.speed -= 0.05; clampSpeed(); break;
       case 'KeyX': state.speed += 0.05; clampSpeed(); break;
       case 'KeyF': applySuggestion(); break;
+      case 'KeyI': audio.click(); ui.toast(ui.togglePhysics() ? 'Info Fisika ON' : 'Info Fisika OFF', '#80deea'); break;
       case 'KeyC': {
         audio.click();
         const prev = rig.mode;
@@ -473,6 +474,11 @@ function updateTimer(dt) {
 let lastBoardKey = '';
 function updateHUD(params) {
   ui.updatePower(state.speed, params.need, state.angle);
+  // waktu terbang dihitung dari kecepatan pemain sekarang (bukan kecepatan pas)
+  ui.updatePhysics({
+    d: params.d, need: params.need, speed: state.speed,
+    time: flightTime(params.d, state.speed, state.angle),
+  });
   ui.updateStatus({
     score: state.score, made: state.made, attempts: state.attempts, timeLeft: state.timeLeft,
     mode: state.mode, cam: CAM_LABEL[rig.mode], light: lighting.mode,

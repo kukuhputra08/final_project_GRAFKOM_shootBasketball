@@ -25,6 +25,29 @@ export class UI {
     }
   }
 
+  /**
+   * Panel Info Fisika ringkas: jarak, waktu terbang, kecepatan yang pas,
+   * dan status apakah kecepatan sekarang kurang / pas / terlalu kuat.
+   */
+  updatePhysics({ d, time, need, speed }) {
+    $('p-dist').textContent = d.toFixed(2);
+    $('p-time').textContent = time == null ? '-' : time.toFixed(2);
+    $('p-need').textContent = need == null ? '-' : need.toFixed(2);
+    const st = $('p-status');
+    let cls = '', text;
+    if (need == null) text = 'Sudut terlalu landai, naikkan sudut (E)';
+    else if (need > CONFIG.SPEED_MAX) text = 'Terlalu jauh, maju dulu (W)';
+    else if (Math.abs(speed - need) <= CONFIG.SPEED_TOLERANCE) { cls = 'ok'; text = '✓ Pas! Lempar sekarang'; }
+    else if (speed < need) { cls = 'low'; text = `Kurang kuat, tambah ${(need - speed).toFixed(2)} m/s`; }
+    else { cls = 'high'; text = `Terlalu kuat, kurangi ${(speed - need).toFixed(2)} m/s`; }
+    st.className = `learn-only ${cls}`;
+    st.textContent = text;
+  }
+
+  togglePhysics() {
+    return !$('physics-panel').classList.toggle('hidden');
+  }
+
   updateStatus({ score, made, attempts, timeLeft, mode, cam, light }) {
     $('s-score').textContent = score;
     $('s-made').textContent = `${made} / ${attempts}`;

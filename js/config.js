@@ -45,6 +45,7 @@ export const CONFIG = {
   ANGLE_DEFAULT: 52,
   SPEED_MIN: 3,             // m/s
   SPEED_MAX: 12,
+  SPEED_TOLERANCE: 0.05,    // selisih kecepatan yang masih dianggap "pas" di Info Fisika (m/s)
   CHARGE_RATE: 4,           // kenaikan kecepatan per detik saat klik ditahan
 
   // --- Permainan ---
