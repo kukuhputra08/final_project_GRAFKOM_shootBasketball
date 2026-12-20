@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics Hoops 3D — Final Project Grafika Komputer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- Status permainan (kanan atas) -->
+  <div id="status-panel" class="panel">
+    <div class="big" id="s-score">0</div>
+    <div class="small">poin</div>
+    <table>
+      <tr><td>Masuk / Tembakan</td><td id="s-made">0 / 0</td></tr>
+      <tr><td>Akurasi</td><td id="s-acc">-</td></tr>
+      <tr><td>Waktu</td><td id="s-time">∞</td></tr>
+      <tr><td>Mode</td><td id="s-mode">Latihan</td></tr>
+      <tr><td>Kamera</td><td id="s-cam">TPP</td></tr>
+      <tr><td>Lampu</td><td id="s-light">Terang</td></tr>
+    </table>
+  </div>
+
+  <!-- Power bar (bawah tengah) -->
+  <div id="power">
+    <div id="power-label">Sudut: <b id="power-angle">52</b>° · Kecepatan: <b id="power-value">6.0</b> m/s</div>
+    <div id="power-bar">
+      <div id="power-fill"></div>
+      <div id="power-target" class="learn-only" title="Kecepatan yang dibutuhkan"></div>
+    </div>
+  </div>
+
+  <!-- Petunjuk singkat (kiri bawah) -->
+  <div id="hint" class="panel small">
+    <b>Mouse</b> putar kamera (TPP) · <b>WASD</b> jalan · <b>Q/E</b> atau <b>scroll</b> sudut · <b>Z/X</b> kecepatan ·
+    <b>Tahan klik</b> isi tenaga · <b>Spasi</b> lempar · <b>F</b> saran ·
+    <b>C</b> kamera · <b>L</b> lampu · <b>M</b> mode · <b>G</b> galeri objek · <b>N</b> musik · <b>V</b> suara · <b>H</b> bantuan
+  </div>
+
+  <!-- Tombol Galeri Objek saat bermain (kanan bawah) -->
+  <button id="btn-gallery-hud" title="Galeri Objek 3D (G)">🔍 Galeri Objek (G)</button>
+
+  <!-- Tombol musik & suara (kanan bawah, di atas tombol galeri) -->
+  <div id="audio-buttons">
+    <button id="btn-music" title="Musik latar on/off (N)">🎵 Musik (N)</button>
+    <button id="btn-sound" title="Semua suara on/off (V)">🔊 Suara (V)</button>
+  </div>
+
+  <!-- Crosshair (titik bidik) mode kamera TPP -->
+  <div id="crosshair"></div>
+  <!-- Muncul jika mode TPP tetapi mouse belum dikunci (misal setelah Esc) -->
+  <div id="lock-hint">🖱️ Klik layar untuk mengendalikan kamera TPP<br/><span class="small">Esc untuk melepas mouse</span></div>
+
+  <!-- Kilatan layar saat skor -->
+  <div id="flash"></div>
+
+  <!-- Notifikasi -->
+  <div id="toast"></div>
+
+  <!-- Layar awal -->
+  <div id="start" class="overlay">
+    <div class="card">
+      <h1>🏀 Physics Hoops 3D</h1>
+      <p>Belajar <b>gerak parabola</b> lewat tembakan basket. Atur <b>sudut</b> dan <b>kecepatan</b>
+        lemparan, lalu lihat apakah rumus fisika bisa memasukkan bola ke ring!</p>
+      <button id="btn-start">Mulai Main</button>
+      <button id="btn-gallery" class="secondary">🔍 Galeri Objek 3D</button>
+      <p class="small">🔊 Nyalakan speaker: game ini punya musik & efek suara.<br/>Tekan <b>H</b> kapan saja untuk melihat petunjuk lengkap.</p>
+    </div>
+  </div>
+
+  <!-- Bantuan -->
+  <div id="help" class="overlay hidden">
+    <div class="card wide">
+      <h2>❓ Petunjuk Penggunaan</h2>
+      <div class="cols">
+        <div>
+          <h4>Kontrol</h4>
+          <ul>
+            <li><b>Gerakkan mouse</b> (kamera TPP) : putar kamera di belakang pemain ke segala arah; pemain ikut menghadap arah kamera, bidik ring dengan crosshair</li>
+            <li><b>Esc</b> : lepas kunci mouse · <b>klik</b> layar untuk mengunci lagi</li>
+            <li><b>W / S</b> : maju / mundur (TPP: ke arah kamera; kamera lain: mendekat / menjauh ring)</li>
+            <li><b>A / D</b> : geser ke kiri / kanan</li>
+            <li><b>Q / E</b> atau <b>scroll mouse</b> : ubah sudut lempar</li>
+            <li><b>Z / X</b> : kurangi / tambah kecepatan (0.05 m/s)</li>
+            <li><b>Tahan klik kiri</b> : isi tenaga, lepas untuk melempar</li>
+            <li><b>Spasi</b> : lempar dengan kecepatan saat ini</li>
+            <li><b>F</b> : pakai saran sudut & kecepatan (mode Latihan; di TPP kamera juga diarahkan ke ring)</li>
+            <li><b>C</b> : ganti kamera (TPP / Pemain / Bola / Bebas)</li>
+            <li><b>L</b> : ganti lampu (Terang / Malam)</li>
+            <li><b>M</b> : ganti mode (Latihan / Tantangan)</li>
+            <li><b>R</b> : ulang posisi / ulang tantangan</li>
+            <li><b>G</b> : Galeri Objek 3D (lihat tiap objek, putar kamera)</li>
+            <li><b>N</b> : musik latar on / off</li>
+            <li><b>V</b> : semua suara on / off (mute)</li>
+            <li><b>H</b> : buka / tutup bantuan</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Mode</h4>
+          <p><b>Latihan</b>: garis lintasan prediksi, kecepatan yang dibutuhkan, dan sudut optimal ditampilkan.</p>
+          <p><b>Tantangan</b>: semua bantuan disembunyikan. Cetak skor sebanyak mungkin dalam 60 detik.
+            Tembakan dari luar garis 6,75 m bernilai 3 poin.</p>
+          <h4>Suara</h4>
+          <p class="small">Musik latar, pantulan bola, dentang ring, swish jaring, sorakan penonton, dan buzzer
+            semuanya disintesis langsung dengan Web Audio API (tanpa file audio).</p>
+          <h4>Rumus</h4>
+          <p class="small">x(t) = v·cosθ·t<br/>y(t) = y₀ + v·sinθ·t − ½·g·t²<br/>
+            Agar bola masuk pada jarak d dan selisih tinggi h:<br/>
+            <b>v = √( g·d² / (2·cos²θ·(d·tanθ − h)) )</b><br/>
+            Sudut dengan kecepatan minimum: <b>tanθ = (h + √(h²+d²)) / d</b><br/>
+            Sudut masuk ring: <b>tanφ = tanθ − 2h/d</b>. Saran (tombol F) memakai φ = 45°
+            agar bola tidak menyentuh ring depan.</p>
+        </div>
+      </div>
+      <button id="btn-help-close">Tutup (H)</button>
+    </div>
+  </div>
+
+  <!-- Galeri Objek 3D (tombol G): lihat setiap objek satu per satu -->
+  <div id="viewer" class="hidden">
+    <div id="viewer-side" class="vpanel">
+      <h3>🔍 Galeri Objek 3D</h3>
+      <div id="viewer-list"></div>
+      <div class="small viewer-help">
+        <b>Drag kiri</b> putar · <b>Drag kanan</b> geser · <b>Scroll</b> zoom<br/>
+        <b>← / →</b> ganti objek · <b>G</b> / <b>Esc</b> tutup
+      </div>
+    </div>
+    <div id="viewer-info" class="vpanel">
+      <div id="viewer-title"></div>
+      <div id="viewer-desc"></div>
+      <div id="viewer-stats" class="small"></div>
+      <div class="viewer-buttons">
+        <button id="viewer-prev">◀ Sebelumnya</button>
+        <button id="viewer-rotate" class="toggle">Putar otomatis</button>
+        <button id="viewer-anim" class="toggle">Animasi</button>
+        <button id="viewer-wire" class="toggle">Wireframe</button>
+        <button id="viewer-reset" class="toggle">Reset kamera</button>
+        <button id="viewer-next">Berikutnya ▶</button>
+      </div>
+    </div>
+    <button id="viewer-close">✕ Tutup Galeri</button>
+  </div>
+
+  <!-- Hasil tantangan -->
+  <div id="result" class="overlay hidden">
+    <div class="card">
+      <h2>⏱️ Waktu Habis!</h2>
+      <p id="result-text"></p>
+      <button id="btn-retry">Main Lagi (R)</button>
+    </div>
+  </div>
+
+  <!-- dist/three.js = library Three.js (bukan kode kami).
+       dist/game.js  = gabungan semua file di js/ (kode game kami).
+       Setelah mengubah kode di js/, jalankan build.bat untuk membuat ulang. -->
+  <script src="dist/three.js"></script>
+  <script src="dist/game.js"></script>
+</body>
+</html>
