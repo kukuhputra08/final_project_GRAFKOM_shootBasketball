@@ -29,11 +29,10 @@ body.viewing #btn-physics { display: none; }
 #p-status.low { background: rgba(255,167,38,0.25); color: #ffcc80; }
 #p-status.ok { background: rgba(105,240,174,0.22); color: #69f0ae; }
 #p-status.high { background: rgba(239,83,80,0.25); color: #ff8a80; }
-#hint { bottom: 12px; left: 12px; right: 12px; text-align: center; }
 .formula { margin-top: 6px; font-family: Consolas, monospace; font-size: 12px; color: #b9f6ca;
   background: rgba(0,0,0,0.35); padding: 4px 6px; border-radius: 6px; }
 
-#power { position: fixed; bottom: 56px; left: 50%; transform: translateX(-50%); width: 360px;
+#power { position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%); width: 360px;
   text-align: center; pointer-events: none; }
 #power-label { font-size: 14px; margin-bottom: 4px; text-shadow: 0 1px 3px #000; }
 #power-bar { position: relative; height: 16px; background: rgba(255,255,255,0.15);
@@ -90,13 +89,13 @@ body.viewing #hint { display: none; }
 .viewer-buttons button:disabled { opacity: 0.4; cursor: default; }
 #viewer-close { position: fixed; top: 12px; right: 12px; z-index: 5; margin: 0; background: #c62828; }
 #viewer-close:hover { background: #e53935; }
-#btn-gallery-hud { position: fixed; right: 12px; bottom: 60px; z-index: 4; margin: 0;
+#btn-gallery-hud { position: fixed; right: 12px; bottom: 74px; z-index: 4; margin: 0;
   background: #3949ab; font-size: 14px; padding: 9px 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
 #btn-gallery-hud:hover { background: #5c6bc0; }
 body.viewing #btn-gallery-hud { display: none; }
 
 /* ---------- Audio & efek layar ---------- */
-#audio-buttons { position: fixed; right: 12px; bottom: 108px; z-index: 4; display: flex; gap: 6px; }
+#audio-buttons { position: fixed; right: 12px; bottom: 122px; z-index: 4; display: flex; gap: 6px; }
 #audio-buttons button { margin: 0; font-size: 13px; padding: 7px 12px; background: #6a1b9a;
   box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
 #audio-buttons button:hover { background: #8e24aa; }
@@ -120,3 +119,27 @@ body.tpp #crosshair { display: block; }
 body.tpp-unlocked #lock-hint { display: block; }
 #lock-hint { transform: translate(-50%, 40px); background: rgba(10,16,32,0.8); padding: 10px 18px;
   border-radius: 10px; text-align: center; font-size: 15px; border: 1px solid rgba(255,255,255,0.2); }
+
+/* ---------- Bar petunjuk kontrol: gaya papan kayu kartun ---------- */
+#hint { position: fixed; left: 0; right: 0; margin: 0 auto; width: fit-content; bottom: 10px; z-index: 3;
+  display: flex; align-items: center; gap: 8px; max-width: calc(100% - 20px);
+  padding: 6px 12px 6px 6px; border-radius: 16px; pointer-events: none; user-select: none;
+  /* serat kayu: garis-garis tipis di atas gradasi cokelat */
+  background:
+    repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 9px, rgba(90,45,10,0.18) 9px 11px),
+    linear-gradient(180deg, #c98a4b 0%, #a8682f 55%, #8a4f1f 100%);
+  border: 3px solid #4a2508;
+  box-shadow: inset 0 2px 0 rgba(255,220,170,0.55), inset 0 -3px 0 rgba(0,0,0,0.25),
+    0 5px 0 #3a1c05, 0 8px 18px rgba(0,0,0,0.5); }
+#hint .ribbon { flex: none; padding: 6px 12px; font-size: 12px; font-weight: 900; letter-spacing: 1px;
+  color: #fff; text-shadow: 0 2px 0 #2e6b12, 0 0 3px #2e6b12;
+  background: linear-gradient(180deg, #a5e05a 0%, #6fb52e 60%, #4f8f1c 100%);
+  border: 2px solid #2e6b12; border-radius: 10px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), 0 3px 0 #2e6b12; }
+#hint .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 7px; }
+#hint .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800;
+  color: #fff8e7; text-shadow: 0 1px 0 #4a2508, 0 0 2px #4a2508; white-space: nowrap; }
+#hint kbd { display: inline-block; min-width: 22px; padding: 1px 5px; text-align: center;
+  font-family: inherit; font-size: 11.5px; font-weight: 900; color: #5a2e06; text-shadow: none;
+  background: linear-gradient(180deg, #fffbe6 0%, #ffe082 60%, #ffc84a 100%);
+  border: 2px solid #6b3a0c; border-radius: 7px; box-shadow: 0 2px 0 #6b3a0c; }
